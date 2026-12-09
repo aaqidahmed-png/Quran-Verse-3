@@ -23,18 +23,25 @@ jobs:
         with:
           gradle-version: 8.7
 
+      - name: Show what was uploaded
+        run: |
+          find . -not -path "./.git/*" -type f | head -n 150
+          echo "--- settings files ---"
+          find . -name "settings.gradle*" -not -path "*/build/*"
+
       - name: Build debug APK
         run: |
           FILE=$(find . -name settings.gradle.kts -not -path "*/build/*" | head -n 1)
-          if [ -z "$FILE" ]; then
-            echo "settings.gradle.kts was not uploaded. Files in the repo:"
-            find . -maxdepth 3 -not -path "./.git/*" | head -n 60
-            exit 1
-          fi
           cd "$(dirname "$FILE")"
-          gradle assembleDebug --no-daemon
+          ls -la
+          test -f app/build.gradle.kts || { echo "ERROR: app/build.gradle.kts is missing from the upload"; exit 1; }
+          gradle :app:assembleDebug --no-daemon
+
+      - name: Find the APK
+        run: find . -name "*.apk"
 
       - uses: actions/upload-artifact@v4
         with:
           name: QuranVerses-apk
-          path: "**/build/outputs/apk/debug/app-debug.apk"
+          path: "**/*.apk"
+          if-no-files-found: error
