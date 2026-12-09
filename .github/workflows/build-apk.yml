@@ -23,18 +23,10 @@ jobs:
         with:
           gradle-version: 8.7
 
-      - name: Show what was uploaded
-        run: |
-          find . -not -path "./.git/*" -type f | head -n 150
-          echo "--- settings files ---"
-          find . -name "settings.gradle*" -not -path "*/build/*"
-
       - name: Build debug APK
         run: |
           FILE=$(find . -name settings.gradle.kts -not -path "*/build/*" | head -n 1)
           cd "$(dirname "$FILE")"
-          ls -la
-          test -f app/build.gradle.kts || { echo "ERROR: app/build.gradle.kts is missing from the upload"; exit 1; }
           gradle :app:assembleDebug --no-daemon
 
       - name: Find the APK
@@ -45,3 +37,4 @@ jobs:
           name: QuranVerses-apk
           path: "**/*.apk"
           if-no-files-found: error
+          include-hidden-files: true
