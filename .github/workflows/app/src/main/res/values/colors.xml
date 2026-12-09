@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="green">#0B5D4B</color>
+    <color name="green_dark">#08463A</color>
+    <color name="gold">#F2C94C</color>
+    <color name="cream">#FBF7EE</color>
+    <color name="card_stroke">#E4DCC8</color>
+    <color name="text_primary">#1F2933</color>
+    <color name="text_secondary">#52606D</color>
+    <color name="nav_bg">#EAF0EC</color>
+    <color name="nav_pill">#CDE8DD</color>
+    <color name="nav_icon">#10241C</color>
+    <color name="nav_icon_off">#44504A</color>
+</resources>
